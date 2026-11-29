@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AntCake — торты на заказ в Ставрополе и Михайловске</title>
+  <meta name="description" content="Торты на заказ, бенто, десерты и домашние полуфабрикаты от Алины. Свой цех, чеки, срочные заказы, доставка по Ставрополю и Михайловску.">
+  <meta property="og:title" content="AntCake — торты на заказ в Ставрополе">
+  <meta property="og:description" content="Торты, бенто, десерты и домашние полуфабрикаты. Свой цех, чеки, доставка.">
+  <meta property="og:image" content="img/krasnyj-barhat.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#A3143A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#">AntCake</a>
+  <nav class="top-nav" aria-label="Разделы">
+    <a href="#menu">Меню и цены</a>
+    <a href="#order">Как заказать</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <a class="top-phone" data-phone-link href="#">+7 (905) 469-15-30</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Торты на&nbsp;заказ в&nbsp;Ставрополе</h1>
+      <p class="hero-lead">Домашние торты, бенто, десерты и полуфабрикаты ручной работы от Алины. Делаю по вашему эскизу или помогу придумать.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" data-wa-link href="#">Написать в WhatsApp</a>
+        <a class="btn btn-ghost" href="#menu">Смотреть цены</a>
+      </div>
+    </div>
+
+    <div class="rack" aria-hidden="true">
+      <img src="img/krasnyj-barhat.jpg" alt="" class="rack-img r1">
+      <img src="img/bento.jpg" alt="" class="rack-img r2">
+      <img src="img/tri-shokolada.jpg" alt="" class="rack-img r3">
+    </div>
+
+    <ul class="facts">
+      <li><strong>Свой цех</strong><span>отдельное производство</span></li>
+      <li><strong>Выдаю чеки</strong><span>работаю официально</span></li>
+      <li><strong>Срочные заказы</strong><span>спросите, успею ли к вашей дате</span></li>
+      <li><strong>Доставка</strong><span data-area>Ставрополь и Михайловск</span></li>
+    </ul>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="menu-head">
+      <h2>Меню и цены</h2>
+      <p class="menu-note">Цены актуальные. Торт любой сложности сделаю по вашему эскизу, оформление обсуждается отдельно.</p>
+    </div>
+
+    <nav class="tabs" aria-label="Разделы меню" id="tabs"></nav>
+
+    <div id="menu-list" class="menu-list" aria-live="polite">
+      <p class="menu-loading">Загружаю меню…</p>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <h2>Как заказать</h2>
+    <ol class="steps">
+      <li>
+        <h3>Напишите дату и повод</h3>
+        <p>Сколько будет гостей, к какому дню нужен торт и нужна ли доставка.</p>
+      </li>
+      <li>
+        <h3>Выберите начинку и оформление</h3>
+        <p>Пришлите картинку, которая нравится, или опишите идею словами. Я предложу варианты и назову точную цену.</p>
+      </li>
+      <li>
+        <h3>Заберите или получите доставкой</h3>
+        <p>Стоимость доставки по Ставрополю и Михайловску считается отдельно, зависит от адреса.</p>
+      </li>
+    </ol>
+    <a class="btn btn-main" data-wa-link href="#">Обсудить заказ в WhatsApp</a>
+  </section>
+
+  <section id="contacts" class="contacts">
+    <h2>Контакты</h2>
+    <p class="contacts-name">Алина, кондитер</p>
+    <ul class="contact-list">
+      <li><a data-phone-link href="#">+7 (905) 469-15-30</a></li>
+      <li data-wa-item><a data-wa-link href="#">WhatsApp</a></li>
+      <li data-tg-item hidden><a data-tg-link href="#">Telegram</a></li>
+      <li><a data-ig-link href="#" target="_blank" rel="noopener">Instagram @antcake26</a></li>
+    </ul>
+    <p class="contacts-area">Доставка: <span data-area>Ставрополь и Михайловск</span></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© <span id="year"></span> AntCake · antcake26.ru</p>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-main" data-wa-link href="#">Заказать</a>
+  <a class="btn btn-ghost" data-phone-link href="#">Позвонить</a>
+</div>
+
+<dialog id="photo" class="photo-dialog">
+  <form method="dialog"><button class="photo-close" aria-label="Закрыть">×</button></form>
+  <img id="photo-img" alt="">
+  <p id="photo-cap"></p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
