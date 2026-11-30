@@ -137,6 +137,16 @@
       var sec = el("section", "menu-section"); sec.id = id;
       sec.appendChild(el("h3", null, name));
 
+      var rackPics = (C.sectionRacks || {})[name];
+      if (rackPics && rackPics.length) {
+        var rack = el("div", "rack section-rack"); rack.setAttribute("aria-hidden", "true");
+        rackPics.slice(0, 3).forEach(function (src, k) {
+          var im = el("img", "rack-img r" + (k + 1)); im.src = src; im.alt = ""; im.loading = "lazy";
+          rack.appendChild(im);
+        });
+        sec.appendChild(rack);
+      }
+
       var perKg = groups[name].filter(function (it) { return it.price && /кг/i.test(it.unit); });
       if (perKg.length >= 3) {
         sec.appendChild(el("p", "section-hint", "Цена за 1 кг. Вес и итоговую сумму назову, когда обсудим оформление."));

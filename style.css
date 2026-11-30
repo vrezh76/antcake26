@@ -97,6 +97,11 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 .r1 { width: 52%; aspect-ratio: 1; left: 6%; top: 8%; transform: rotate(-3deg); }
 .r2 { width: 46%; aspect-ratio: 4/3; right: 5%; top: 4%; transform: rotate(2.5deg); }
 .r3 { width: 44%; aspect-ratio: 1; right: 12%; bottom: 6%; transform: rotate(-1.5deg); }
+.section-rack { min-height: 0; aspect-ratio: 2 / 1; max-width: 680px; margin: 14px 0 10px; }
+.section-rack .rack-img { width: 31%; aspect-ratio: 3 / 4; top: 9%; bottom: auto; right: auto; }
+.section-rack .r1 { left: 4%; transform: rotate(-3deg); }
+.section-rack .r2 { left: 34.5%; top: 6%; transform: rotate(2deg); z-index: 1; }
+.section-rack .r3 { left: 65%; transform: rotate(-1.5deg); }
 
 .facts {
   grid-area: facts; list-style: none; margin: 0; padding: 0;
@@ -241,7 +246,7 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 /* ---------- Планшет ---------- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; grid-template-areas: "text" "rack" "facts"; }
-  .rack { min-height: 340px; }
+  .hero .rack { min-height: 340px; }
   .facts { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; gap: 22px; }
   .steps li { padding-top: 0; padding-left: 52px; }
@@ -256,7 +261,12 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
   .hero { padding-top: 28px; gap: 28px; }
   .hero-lead { font-size: 17px; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .rack { min-height: 270px; }
+  .hero .rack { min-height: 270px; }
+  .section-rack { aspect-ratio: 3 / 2; }
+  .section-rack .rack-img { width: 37%; border-width: 4px; }
+  .section-rack .r1 { left: 2%; }
+  .section-rack .r2 { left: 31.5%; }
+  .section-rack .r3 { left: 61%; }
   .tabs { top: 56px; gap: 6px; padding: 8px 0; }
   .tab { padding: 8px 12px; font-size: 14px; }
   .menu-section { scroll-margin-top: 100px; }
