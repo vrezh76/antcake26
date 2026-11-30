@@ -97,6 +97,11 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 .r1 { width: 52%; aspect-ratio: 1; left: 6%; top: 8%; transform: rotate(-3deg); }
 .r2 { width: 46%; aspect-ratio: 4/3; right: 5%; top: 4%; transform: rotate(2.5deg); }
 .r3 { width: 44%; aspect-ratio: 1; right: 12%; bottom: 6%; transform: rotate(-1.5deg); }
+/* Верхняя решётка: 4 фото. Разрезанный торт (r1) всегда сверху, торт с розами (r4) выглядывает из-под него */
+.hero .r1 { width: 46%; left: 4%; top: 6%; z-index: 3; }
+.hero .r2 { width: 44%; right: 4%; top: 4%; z-index: 2; }
+.hero .r3 { width: 38%; right: 6%; bottom: 5%; z-index: 2; }
+.hero .r4 { width: 34%; aspect-ratio: 3/4; left: 10%; bottom: 4%; z-index: 1; transform: rotate(2deg); }
 .section-rack { min-height: 0; aspect-ratio: 2 / 1; max-width: 680px; margin: 14px 0 10px; }
 .section-rack .rack-img { width: 31%; aspect-ratio: 3 / 4; top: 9%; bottom: auto; right: auto; }
 .section-rack .r1 { left: 4%; transform: rotate(-3deg); }
@@ -271,7 +276,7 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
   .hero { padding-top: 28px; gap: 28px; }
   .hero-lead { font-size: 17px; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .hero .rack { min-height: 270px; }
+  .hero .rack { min-height: 310px; }
   .section-rack { aspect-ratio: 3 / 2; }
   .section-rack .rack-img { width: 37%; border-width: 4px; }
   .section-rack .r1 { left: 2%; }
