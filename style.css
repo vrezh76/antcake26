@@ -115,10 +115,9 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 
 .tabs {
   position: sticky; top: 60px; z-index: 10;
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  display: flex; flex-wrap: wrap; gap: 8px;
   padding: 10px 0; background: var(--paper);
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
   flex: none; padding: 9px 16px; border-radius: 999px;
   border: 1.5px solid rgba(43, 27, 22, .18); background: var(--paper);
@@ -127,7 +126,7 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 .tab:hover { border-color: var(--berry); color: var(--berry); }
 .tab[aria-current="true"] { background: var(--cocoa); border-color: var(--cocoa); color: #fff; }
 
-.menu-section { padding-top: 36px; }
+.menu-section { padding-top: 36px; scroll-margin-top: 60px; }
 .menu-section h3 {
   font-family: var(--display); font-size: 30px; margin-bottom: 6px;
 }
@@ -245,7 +244,9 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
   .hero-lead { font-size: 17px; }
   .hero-actions .btn { flex: 1 1 auto; }
   .rack { min-height: 270px; }
-  .tabs { top: 56px; }
+  .tabs { top: 56px; gap: 6px; padding: 8px 0; }
+  .tab { padding: 8px 12px; font-size: 14px; }
+  .menu-section { scroll-margin-top: 100px; }
   .item { grid-template-columns: 68px minmax(0, 1fr) auto; gap: 2px 12px; }
   .item-photo { width: 68px; height: 68px; }
   .item-name { font-size: 16px; }

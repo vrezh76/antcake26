@@ -164,7 +164,7 @@
 
   // Подсказка: сколько весит торт на N гостей и сколько примерно стоит
   function calc(perKg) {
-    var g = Number(C.gramsPerGuest) || 150;
+    var g = Number(C.gramsPerGuest) || 200;
     var prices = perKg.map(function (it) { return it.price; });
     var min = Math.min.apply(null, prices), max = Math.max.apply(null, prices);
     var box = el("div", "calc");
@@ -194,7 +194,6 @@
         tabs.forEach(function (t) {
           var on = t.dataset.target === e.target.id;
           t.setAttribute("aria-current", on ? "true" : "false");
-          if (on && t.scrollIntoView) t.parentNode.scrollTo({ left: t.offsetLeft - 16, behavior: "smooth" });
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
