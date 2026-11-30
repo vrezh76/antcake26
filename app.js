@@ -90,14 +90,33 @@
   }
   function slug(s, i) { return "s" + i + "-" + s.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, "-").replace(/^-|-$/g, ""); }
 
+  // Несколько фото у позиции: в столбце «Фото» через запятую. Первое — на обложке.
   var dialog = document.getElementById("photo");
-  function openPhoto(src, name) {
-    document.getElementById("photo-img").src = src;
-    document.getElementById("photo-img").alt = name;
-    document.getElementById("photo-cap").textContent = name;
-    if (dialog.showModal) dialog.showModal(); else window.open(src, "_blank");
+  var gal = { list: [], i: 0, name: "" };
+  function showPhoto() {
+    var img = document.getElementById("photo-img");
+    img.src = gal.list[gal.i]; img.alt = gal.name;
+    document.getElementById("photo-cap").textContent =
+      gal.name + (gal.list.length > 1 ? "  ·  " + (gal.i + 1) + " из " + gal.list.length : "");
+    dialog.classList.toggle("multi", gal.list.length > 1);
+  }
+  function step(d) { if (gal.list.length < 2) return; gal.i = (gal.i + d + gal.list.length) % gal.list.length; showPhoto(); }
+  function openPhoto(list, name) {
+    gal = { list: list, i: 0, name: name }; showPhoto();
+    if (dialog.showModal) dialog.showModal(); else window.open(list[0], "_blank");
   }
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  document.getElementById("photo-prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("photo-next").addEventListener("click", function () { step(1); });
+  dialog.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1);
+  });
+  var x0 = null;
+  dialog.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  });
 
   function render(items) {
     var list = document.getElementById("menu-list");
@@ -127,13 +146,15 @@
       groups[name].forEach(function (it) {
         var row = el("article", "item");
         var ph;
-        if (it.photo) {
+        var photos = (it.photo || "").split(/\s*[,;\n]\s*/).filter(Boolean);
+        if (photos.length) {
           ph = el("button", "item-photo"); ph.type = "button";
-          ph.setAttribute("aria-label", "Фото: " + it.name);
-          var img = el("img"); img.src = it.photo; img.alt = ""; img.loading = "lazy";
+          ph.setAttribute("aria-label", "Фото: " + it.name + (photos.length > 1 ? ", " + photos.length + " шт." : ""));
+          var img = el("img"); img.src = photos[0]; img.alt = ""; img.loading = "lazy";
           img.onerror = function () { ph.classList.add("empty"); img.remove(); ph.disabled = true; };
           ph.appendChild(img);
-          ph.addEventListener("click", function () { openPhoto(it.photo, it.name); });
+          if (photos.length > 1) ph.appendChild(el("span", "item-photo-count", "+" + (photos.length - 1)));
+          ph.addEventListener("click", function () { openPhoto(photos, it.name); });
         } else {
           ph = el("div", "item-photo empty"); ph.setAttribute("aria-hidden", "true");
         }
