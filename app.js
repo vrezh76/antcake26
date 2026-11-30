@@ -21,6 +21,12 @@
       a.href = "https://t.me/" + C.telegram; a.target = "_blank"; a.rel = "noopener";
     });
   }
+  if (C.max) {
+    document.querySelectorAll("[data-max-item]").forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll("[data-max-link]").forEach(function (a) {
+      a.href = C.max; a.target = "_blank"; a.rel = "noopener";
+    });
+  }
   document.querySelectorAll("[data-ig-link]").forEach(function (a) {
     if (C.instagram) { a.href = "https://instagram.com/" + C.instagram; a.textContent = "Instagram @" + C.instagram; }
   });
