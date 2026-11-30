@@ -164,7 +164,8 @@
           img.onerror = function () { ph.classList.add("empty"); img.remove(); ph.disabled = true; };
           ph.appendChild(img);
           if (photos.length > 1) ph.appendChild(el("span", "item-photo-count", "+" + (photos.length - 1)));
-          ph.addEventListener("click", function () { openPhoto(photos, it.name); });
+          row.classList.add("has-photo");
+          row.addEventListener("click", function (e) { if (!e.target.closest("a") && !ph.disabled) openPhoto(photos, it.name); });
         } else {
           ph = el("div", "item-photo empty"); ph.setAttribute("aria-hidden", "true");
         }
