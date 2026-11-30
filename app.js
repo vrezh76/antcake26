@@ -164,13 +164,18 @@
           img.onerror = function () { ph.classList.add("empty"); img.remove(); ph.disabled = true; };
           ph.appendChild(img);
           if (photos.length > 1) ph.appendChild(el("span", "item-photo-count", "+" + (photos.length - 1)));
-          row.classList.add("has-photo");
-          row.addEventListener("click", function (e) { if (!e.target.closest("a") && !ph.disabled) openPhoto(photos, it.name); });
+          ph.addEventListener("click", function () { openPhoto(photos, it.name); });
         } else {
           ph = el("div", "item-photo empty"); ph.setAttribute("aria-hidden", "true");
         }
         row.appendChild(ph);
-        row.appendChild(el("h4", "item-name", it.name));
+        var nm = el("h4", "item-name", it.name);
+        if (photos.length) {
+          nm.classList.add("has-photo"); nm.tabIndex = 0; nm.setAttribute("role", "button");
+          nm.addEventListener("click", function () { if (!ph.disabled) openPhoto(photos, it.name); });
+          nm.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); nm.click(); } });
+        }
+        row.appendChild(nm);
 
         var price = el("div", "item-price");
         if (it.price) {

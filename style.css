@@ -137,8 +137,8 @@ h1, h2 { font-family: var(--display); letter-spacing: -0.01em; }
 }
 .section-hint { color: var(--cocoa-soft); font-size: 15px; margin: 0 0 8px; }
 
-.item.has-photo { cursor: zoom-in; }
-.item.has-photo:hover .item-name { color: var(--berry); }
+.item-name.has-photo { cursor: zoom-in; }
+.item-name.has-photo:hover { color: var(--berry); }
 .item {
   display: grid; grid-template-columns: 84px minmax(0, 1fr) auto;
   gap: 4px 18px; align-items: start;
