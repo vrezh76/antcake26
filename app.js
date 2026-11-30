@@ -156,7 +156,8 @@
       var perKg = groups[name].filter(function (it) { return it.price && /кг/i.test(it.unit); });
       if (perKg.length >= 3) {
         sec.appendChild(el("p", "section-hint", "Цена за 1 кг. Вес и итоговую сумму назову, когда обсудим оформление."));
-        sec.appendChild(calc(perKg));
+        var skip = C.calcExclude || [];
+        sec.appendChild(calc(perKg.filter(function (it) { return skip.indexOf(it.name) < 0; })));
       }
 
       groups[name].forEach(function (it) {
