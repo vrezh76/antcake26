@@ -17,7 +17,7 @@ window.ANTCAKE = {
   whatsapp: "79054691530",
 
   // Max: полная ссылка на профиль Алины в Max (например "https://max.ru/..."). Пусто = кнопки не будет.
-  max: "",
+  max: "https://max.ru/u/f9LHodD0cOL0fCZz_OEKkqjul6S4iB4QQOsQHWIougJsnxdo_G4knJzBTW4",
 
   // Telegram: имя без @ (например "antcake26"). Пусто = кнопки не будет.
   telegram: "",
