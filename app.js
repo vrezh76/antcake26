@@ -39,6 +39,9 @@
   document.querySelectorAll("[data-ig-link]").forEach(function (a) {
     if (C.instagram) { a.href = "https://instagram.com/" + C.instagram; a.textContent = "Instagram @" + C.instagram; }
   });
+  document.querySelectorAll("[data-ig-works]").forEach(function (a) {
+    if (C.instagram) a.href = "https://instagram.com/" + C.instagram; else a.hidden = true;
+  });
   if (C.area) document.querySelectorAll("[data-area]").forEach(function (el) { el.textContent = C.area; });
   document.getElementById("year").textContent = new Date().getFullYear();
 
