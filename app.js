@@ -25,6 +25,15 @@
     document.querySelectorAll("[data-max-item]").forEach(function (el) { el.hidden = false; });
     document.querySelectorAll("[data-max-link]").forEach(function (a) {
       a.href = C.max; a.target = "_blank"; a.rel = "noopener";
+      // Max не умеет подставлять текст по ссылке, поэтому копируем его в буфер обмена
+      a.addEventListener("click", function () {
+        var txt = C.orderText || "";
+        if (!txt || !navigator.clipboard) return;
+        navigator.clipboard.writeText(txt).then(function () {
+          var n = document.getElementById("copy-note");
+          if (n && a.closest(".order")) { n.hidden = false; setTimeout(function () { n.hidden = true; }, 8000); }
+        }).catch(function () {});
+      });
     });
   }
   document.querySelectorAll("[data-ig-link]").forEach(function (a) {
